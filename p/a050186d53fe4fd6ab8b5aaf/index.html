@@ -90,6 +90,7 @@ tfoot td{font-weight:700;background:#eef3f8}
   font-size:calc(var(--lh) * 0.035 * var(--fit,1));
   position:relative; break-inside:avoid; page-break-inside:avoid;
   overflow:hidden;
+  -webkit-print-color-adjust:exact; print-color-adjust:exact;
 }
 body.cutlines .label{border:1px dashed #888}
 .label .head{display:flex;justify-content:space-between;align-items:flex-start;gap:0.6em}
@@ -107,6 +108,9 @@ body.cutlines .label{border:1px dashed #888}
 .label .fr{display:flex;gap:0.45em;font-size:0.88em;line-height:1.16}
 .label .fr .k{white-space:nowrap;font-weight:bold}
 .label .fr .v{flex:1;min-width:0;overflow-wrap:anywhere}
+.label .fr .cbwrap{display:flex;align-items:center;gap:0.45em;flex:1;min-width:0}
+.label .fr .cbwrap .cb-t{white-space:nowrap}
+.label .fr .cbwrap .cb{height:1em;flex:1;min-width:4px;align-self:center;border:1px solid rgba(0,0,0,.4);border-radius:2px;box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .label .fr.gtin-line{font-size:0.72em}
 .label .fr.gtin-line .v{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .label .foot{margin-top:auto}
@@ -542,7 +546,7 @@ function labelHTML(o,size){
     <div class="tu">ТУ 27.32.13-005-42060565-2020</div>
     <hr>
     <div class="fields">
-      <div class="fr"><span class="k">${colorCap(o)}:</span><span class="v">${esc(color)}</span></div>
+      <div class="fr"><span class="k">${colorCap(o)}:</span>${(o.nCore===''&&o.c1)?`<span class="v cbwrap"><span class="cb-t">${esc(color)}</span><span class="cb" style="background:${colorHex(o.c1)}"></span></span>`:`<span class="v">${esc(color)}</span>`}</div>
       <div class="fr"><span class="k">Номинальное напряжение:</span><span class="v">${o.v} В</span></div>
       <div class="fr"><span class="k">Катушка (бухта) №:</span><span class="v">${esc(o.coil)}</span></div>
       <div class="fr"><span class="k">Отрезков:</span><span class="v">${segCountOf(o)}${segL?' · длины, м: '+esc(segL):''}</span></div>
